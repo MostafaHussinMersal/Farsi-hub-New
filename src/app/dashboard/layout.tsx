@@ -43,7 +43,7 @@ const navItems = [
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
   return (
     <SidebarProvider>
-        <Sidebar>
+        <Sidebar side="right">
             <SidebarHeader>
                 <div className="flex items-center gap-2 p-2">
                     <svg
