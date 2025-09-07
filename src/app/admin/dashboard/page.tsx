@@ -6,8 +6,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Upload, Plus, Trash2, Loader2 } from "lucide-react";
-import React, { useState, useRef, useEffect } from "react";
-import { useFormState, useFormStatus } from "react-dom";
+import React, { useState, useRef, useEffect, useActionState } from "react";
+import { useFormStatus } from "react-dom";
 import { createLecture, deleteLecture, getLectures } from "./actions";
 import { storage } from "@/lib/firebase";
 import { ref, uploadBytes, getDownloadURL } from "firebase/storage";
@@ -173,7 +173,7 @@ function LectureForm({ formRef, onFormSubmit, initialState }: { formRef: React.R
 export default function AdminDashboardPage() {
     const { toast } = useToast();
     const initialState = { message: null, errors: {} };
-    const [state, dispatch] = useFormState(createLecture, initialState);
+    const [state, dispatch] = useActionState(createLecture, initialState);
     const formRef = useRef<HTMLFormElement>(null);
     const [lectures, setLectures] = useState<Lecture[]>([]);
     
