@@ -9,8 +9,8 @@ export default function GamesPage() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-3xl font-bold font-headline">Educational Games</h1>
-        <p className="text-muted-foreground">Reinforce your learning with these fun and interactive games.</p>
+        <h1 className="text-3xl font-bold font-headline">ألعاب تعليمية</h1>
+        <p className="text-muted-foreground">عزز تعلمك بهذه الألعاب الممتعة والتفاعلية.</p>
       </div>
       
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -33,7 +33,7 @@ export default function GamesPage() {
             <CardFooter>
               <Button asChild className="w-full">
                 <Link href="#">
-                  Play Now <Gamepad2 className="ml-2 h-4 w-4" />
+                  العب الآن <Gamepad2 className="mr-2 h-4 w-4" />
                 </Link>
               </Button>
             </CardFooter>

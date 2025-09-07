@@ -4,14 +4,14 @@ export default function DashboardPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-3xl font-bold font-headline">Welcome Back!</h1>
-        <p className="text-muted-foreground">Here's a summary of your progress and what's next.</p>
+        <h1 className="text-3xl font-bold font-headline">أهلاً بعودتك!</h1>
+        <p className="text-muted-foreground">هذا ملخص لتقدمك وما هو قادم.</p>
       </div>
       <CourseTracker />
       
       <div className="space-y-4">
-        <h2 className="text-2xl font-bold font-headline">Quick Access</h2>
-        <p className="text-muted-foreground">Jump back into your learning.</p>
+        <h2 className="text-2xl font-bold font-headline">وصول سريع</h2>
+        <p className="text-muted-foreground">عد مباشرة إلى تعلمك.</p>
         {/* Placeholder for quick access cards */}
       </div>
     </div>

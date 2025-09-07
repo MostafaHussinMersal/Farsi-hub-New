@@ -15,25 +15,25 @@ export default function SignupPage() {
     <div className="flex items-center justify-center min-h-screen bg-background">
       <Card className="mx-auto max-w-sm w-full">
         <CardHeader>
-          <CardTitle className="text-xl font-headline">Sign Up</CardTitle>
+          <CardTitle className="text-xl font-headline">إنشاء حساب</CardTitle>
           <CardDescription>
-            Enter your information to create a Farsi Hub account
+            أدخل معلوماتك لإنشاء حساب في مركز الفارسية
           </CardDescription>
         </CardHeader>
         <CardContent>
           <div className="grid gap-4">
             <div className="grid grid-cols-2 gap-4">
               <div className="grid gap-2">
-                <Label htmlFor="first-name">First name</Label>
-                <Input id="first-name" placeholder="Max" required />
+                <Label htmlFor="first-name">الاسم الأول</Label>
+                <Input id="first-name" placeholder="مثال: علي" required />
               </div>
               <div className="grid gap-2">
-                <Label htmlFor="last-name">Last name</Label>
-                <Input id="last-name" placeholder="Robinson" required />
+                <Label htmlFor="last-name">اسم العائلة</Label>
+                <Input id="last-name" placeholder="مثال: محمد" required />
               </div>
             </div>
             <div className="grid gap-2">
-              <Label htmlFor="email">Email</Label>
+              <Label htmlFor="email">البريد الإلكتروني</Label>
               <Input
                 id="email"
                 type="email"
@@ -42,17 +42,17 @@ export default function SignupPage() {
               />
             </div>
             <div className="grid gap-2">
-              <Label htmlFor="password">Password</Label>
+              <Label htmlFor="password">كلمة المرور</Label>
               <Input id="password" type="password" />
             </div>
             <Button type="submit" className="w-full" asChild>
-                <Link href="/dashboard">Create an account</Link>
+                <Link href="/dashboard">إنشاء حساب</Link>
             </Button>
           </div>
           <div className="mt-4 text-center text-sm">
-            Already have an account?{" "}
+            هل لديك حساب بالفعل؟{" "}
             <Link href="/login" className="underline">
-              Login
+              تسجيل الدخول
             </Link>
           </div>
         </CardContent>

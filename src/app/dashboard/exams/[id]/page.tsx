@@ -8,7 +8,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
-import { ArrowLeft, ArrowRight, CheckCircle, XCircle } from "lucide-react";
+import { ArrowRight, ArrowLeft, CheckCircle, XCircle } from "lucide-react";
 
 type ExamId = keyof typeof examQuestions;
 
@@ -59,8 +59,8 @@ export default function ExamPage({ params }: { params: { id: string } }) {
     return (
       <Card className="max-w-2xl mx-auto">
         <CardHeader className="text-center">
-          <CardTitle className="font-headline text-2xl">Exam Results</CardTitle>
-          <CardDescription>You scored {score} out of {exam.questions.length}</CardDescription>
+          <CardTitle className="font-headline text-2xl">نتائج الاختبار</CardTitle>
+          <CardDescription>لقد أحرزت {score} من {exam.questions.length}</CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
           {exam.questions.map((q, index) => (
@@ -74,8 +74,8 @@ export default function ExamPage({ params }: { params: { id: string } }) {
                       "bg-green-100 dark:bg-green-900/30 border border-green-400": result === 'correct',
                       "bg-red-100 dark:bg-red-900/30 border border-red-400": result === 'incorrect',
                     })}>
-                      {result === 'correct' && <CheckCircle className="h-4 w-4 text-green-600" />}
-                      {result === 'incorrect' && <XCircle className="h-4 w-4 text-red-600" />}
+                      {result === 'correct' && <CheckCircle className="h-4 w-4 text-green-600 ml-2" />}
+                      {result === 'incorrect' && <XCircle className="h-4 w-4 text-red-600 ml-2" />}
                       <Label htmlFor={`q${index}-${opt}`} className="flex-1">{opt}</Label>
                     </div>
                   )
@@ -84,7 +84,7 @@ export default function ExamPage({ params }: { params: { id: string } }) {
             </div>
           ))}
           <Button className="w-full mt-4" onClick={() => router.push('/dashboard/lectures')}>
-            Back to Lecture Library
+            العودة إلى مكتبة المحاضرات
           </Button>
         </CardContent>
       </Card>
@@ -96,7 +96,7 @@ export default function ExamPage({ params }: { params: { id: string } }) {
     <Card className="max-w-2xl mx-auto">
       <CardHeader>
         <CardTitle className="font-headline text-2xl">{exam.title}</CardTitle>
-        <CardDescription>Question {currentQuestionIndex + 1} of {exam.questions.length}</CardDescription>
+        <CardDescription>السؤال {currentQuestionIndex + 1} من {exam.questions.length}</CardDescription>
       </CardHeader>
       <CardContent>
         <div className="space-y-4">
@@ -119,16 +119,16 @@ export default function ExamPage({ params }: { params: { id: string } }) {
               onClick={() => setCurrentQuestionIndex(prev => Math.max(0, prev - 1))}
               disabled={currentQuestionIndex === 0}
             >
-                <ArrowLeft className="mr-2 h-4 w-4" /> Previous
+                <ArrowRight className="ml-2 h-4 w-4" /> السابق
             </Button>
             
             {currentQuestionIndex < exam.questions.length - 1 ? (
               <Button onClick={() => setCurrentQuestionIndex(prev => prev + 1)}>
-                Next <ArrowRight className="ml-2 h-4 w-4" />
+                التالي <ArrowLeft className="mr-2 h-4 w-4" />
               </Button>
             ) : (
               <Button onClick={handleSubmit} disabled={Object.keys(selectedAnswers).length !== exam.questions.length}>
-                Submit Exam
+                إرسال الاختبار
               </Button>
             )}
           </div>

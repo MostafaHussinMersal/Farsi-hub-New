@@ -3,14 +3,14 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { courses } from "@/lib/placeholder-data";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 
 export default function CoursesPage() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-3xl font-bold font-headline">Training Courses</h1>
-        <p className="text-muted-foreground">Explore supplementary courses to specialize your skills.</p>
+        <h1 className="text-3xl font-bold font-headline">الدورات التدريبية</h1>
+        <p className="text-muted-foreground">استكشف دورات إضافية لتخصص مهاراتك.</p>
       </div>
       
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -33,7 +33,7 @@ export default function CoursesPage() {
             <CardFooter>
               <Button asChild className="w-full">
                 <Link href="#">
-                  Enroll Now <ArrowRight className="ml-2 h-4 w-4" />
+                  سجل الآن <ArrowLeft className="mr-2 h-4 w-4" />
                 </Link>
               </Button>
             </CardFooter>

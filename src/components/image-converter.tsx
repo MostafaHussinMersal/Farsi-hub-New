@@ -17,11 +17,11 @@ function SubmitButton() {
     <Button type="submit" disabled={pending} className="w-full">
       {pending ? (
         <>
-          <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-          Converting...
+          <Loader2 className="ml-2 h-4 w-4 animate-spin" />
+          جاري التحويل...
         </>
       ) : (
-        "Convert to Text"
+        "تحويل إلى نص"
       )}
     </Button>
   );
@@ -42,7 +42,7 @@ export function ImageConverter() {
     if (state.message && state.message !== "success") {
       toast({
         variant: "destructive",
-        title: "Conversion Failed",
+        title: "فشل التحويل",
         description: state.message,
       });
     }
@@ -72,7 +72,7 @@ export function ImageConverter() {
     <div className="grid gap-8 md:grid-cols-2">
       <Card>
         <CardHeader>
-          <CardTitle className="font-headline">Upload Image</CardTitle>
+          <CardTitle className="font-headline">تحميل صورة</CardTitle>
         </CardHeader>
         <CardContent>
           <form ref={formRef} action={formAction}>
@@ -93,7 +93,7 @@ export function ImageConverter() {
               {imagePreview ? (
                 <Image
                   src={imagePreview}
-                  alt="Image preview"
+                  alt="معاينة الصورة"
                   width={400}
                   height={225}
                   className="max-h-full w-auto object-contain rounded-md"
@@ -101,7 +101,7 @@ export function ImageConverter() {
               ) : (
                 <div className="flex flex-col items-center gap-2 text-muted-foreground">
                   <UploadCloud className="h-10 w-10" />
-                  <p className="font-semibold">Click to upload or drag & drop</p>
+                  <p className="font-semibold">انقر للتحميل أو اسحب وأفلت</p>
                   <p className="text-xs">PNG, JPG, or WEBP</p>
                 </div>
               )}
@@ -113,8 +113,8 @@ export function ImageConverter() {
               className="w-full mt-4"
               onClick={() => fileInputRef.current?.click()}
             >
-              <ImageIcon className="mr-2 h-4 w-4" />
-              Choose Image
+              <ImageIcon className="ml-2 h-4 w-4" />
+              اختر صورة
             </Button>
 
             <div className="mt-4">
@@ -126,14 +126,14 @@ export function ImageConverter() {
 
       <Card>
         <CardHeader>
-          <CardTitle className="font-headline">Converted Text</CardTitle>
+          <CardTitle className="font-headline">النص المحول</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="relative">
             <Textarea
               readOnly
               value={state.convertedText}
-              placeholder="Your converted Farsi text will appear here..."
+              placeholder="سيظهر النص الفارسي المحول هنا..."
               className="h-64 resize-none"
               dir="rtl"
             />
@@ -141,7 +141,7 @@ export function ImageConverter() {
               <Button
                 variant="ghost"
                 size="icon"
-                className="absolute top-2 right-2"
+                className="absolute top-2 left-2"
                 onClick={handleCopy}
               >
                 {copied ? <Check className="h-4 w-4 text-green-500" /> : <Copy className="h-4 w-4" />}

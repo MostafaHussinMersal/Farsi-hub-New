@@ -33,11 +33,11 @@ import {
 } from '@/components/ui/sidebar';
 
 const navItems = [
-    { href: '/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
-    { href: '/dashboard/lectures', icon: BookOpen, label: 'Lecture Library' },
-    { href: '/dashboard/courses', icon: BookCopy, label: 'Training Courses' },
-    { href: '/dashboard/games', icon: Gamepad2, label: 'Educational Games' },
-    { href: '/dashboard/image-to-text', icon: ScanText, label: 'Image to Text' },
+    { href: '/dashboard', icon: LayoutDashboard, label: 'لوحة التحكم' },
+    { href: '/dashboard/lectures', icon: BookOpen, label: 'مكتبة المحاضرات' },
+    { href: '/dashboard/courses', icon: BookCopy, label: 'الدورات التدريبية' },
+    { href: '/dashboard/games', icon: Gamepad2, label: 'ألعاب تعليمية' },
+    { href: '/dashboard/image-to-text', icon: ScanText, label: 'تحويل الصور لنص' },
 ];
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
@@ -61,7 +61,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                         <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
                         <path d="M12 11a3 3 0 1 0-3-3"></path>
                     </svg>
-                    <span className="text-lg font-bold font-headline text-primary">Farsi Hub</span>
+                    <span className="text-lg font-bold font-headline text-primary">مركز الفارسية</span>
                 </div>
             </SidebarHeader>
             <SidebarContent>
@@ -94,21 +94,21 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                             </Avatar>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="end">
-                            <DropdownMenuLabel>My Account</DropdownMenuLabel>
+                            <DropdownMenuLabel>حسابي</DropdownMenuLabel>
                             <DropdownMenuSeparator />
                             <DropdownMenuItem>
-                                <User className="mr-2 h-4 w-4" />
-                                <span>Profile</span>
+                                <User className="ml-2 h-4 w-4" />
+                                <span>الملف الشخصي</span>
                             </DropdownMenuItem>
                             <DropdownMenuItem>
-                                <Settings className="mr-2 h-4 w-4" />
-                                <span>Settings</span>
+                                <Settings className="ml-2 h-4 w-4" />
+                                <span>الإعدادات</span>
                             </DropdownMenuItem>
                             <DropdownMenuSeparator />
                             <DropdownMenuItem asChild>
                                 <Link href="/">
-                                    <LogOut className="mr-2 h-4 w-4" />
-                                    <span>Log out</span>
+                                    <LogOut className="ml-2 h-4 w-4" />
+                                    <span>تسجيل الخروج</span>
                                 </Link>
                             </DropdownMenuItem>
                         </DropdownMenuContent>

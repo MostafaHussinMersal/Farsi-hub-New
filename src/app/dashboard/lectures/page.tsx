@@ -3,7 +3,7 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { lectures } from "@/lib/placeholder-data";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 
 export default function LecturesPage() {
   const categories = [...new Set(lectures.map(l => l.category))];
@@ -11,8 +11,8 @@ export default function LecturesPage() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-3xl font-bold font-headline">Lecture Library</h1>
-        <p className="text-muted-foreground">Browse through all available lectures.</p>
+        <h1 className="text-3xl font-bold font-headline">مكتبة المحاضرات</h1>
+        <p className="text-muted-foreground">تصفح جميع المحاضرات المتاحة.</p>
       </div>
       
       {categories.map(category => (
@@ -38,7 +38,7 @@ export default function LecturesPage() {
                 <CardFooter>
                   <Button asChild className="w-full">
                     <Link href={`/dashboard/lectures/${lecture.id}`}>
-                      Start Lecture <ArrowRight className="ml-2 h-4 w-4" />
+                      ابدأ المحاضرة <ArrowLeft className="mr-2 h-4 w-4" />
                     </Link>
                   </Button>
                 </CardFooter>

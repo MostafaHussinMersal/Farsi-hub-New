@@ -4,9 +4,9 @@ export default function ImageToTextPage() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-3xl font-bold font-headline">Image-to-Text Conversion</h1>
+        <h1 className="text-3xl font-bold font-headline">تحويل الصور إلى نصوص</h1>
         <p className="text-muted-foreground">
-          Use our AI-powered tool to convert images of Farsi script into editable text.
+          استخدم أداتنا المدعومة بالذكاء الاصطناعي لتحويل صور النصوص الفارسية إلى نصوص قابلة للتعديل.
         </p>
       </div>
       <ImageConverter />
