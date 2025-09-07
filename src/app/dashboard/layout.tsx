@@ -32,6 +32,9 @@ import {
     SidebarFooter,
     SidebarTrigger
 } from '@/components/ui/sidebar';
+import { useAuth } from '@/hooks/use-auth';
+import { auth } from '@/lib/firebase';
+import { useRouter } from 'next/navigation';
 
 const navItems = [
     { href: '/dashboard', icon: LayoutDashboard, label: 'لوحة التحكم' },
@@ -41,6 +44,22 @@ const navItems = [
 ];
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
+    const { user } = useAuth();
+    const router = useRouter();
+
+    const handleLogout = async () => {
+        await auth.signOut();
+        router.push('/login');
+    };
+
+    if (!user) {
+        // Optional: you can show a loader here while redirecting
+        if (typeof window !== "undefined") {
+            router.push('/login');
+        }
+        return null;
+    }
+
   return (
     <SidebarProvider>
         <Sidebar side="right">
@@ -89,12 +108,12 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                     <DropdownMenu>
                         <DropdownMenuTrigger asChild>
                             <Avatar className="h-9 w-9 cursor-pointer">
-                                <AvatarImage src="https://picsum.photos/100/100" alt="@user" />
-                                <AvatarFallback>FH</AvatarFallback>
+                                <AvatarImage src={user?.photoURL ?? "https://picsum.photos/100/100"} alt={user?.displayName ?? "User"} />
+                                <AvatarFallback>{user?.displayName?.charAt(0) ?? 'U'}</AvatarFallback>
                             </Avatar>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="end">
-                            <DropdownMenuLabel>حسابي</DropdownMenuLabel>
+                            <DropdownMenuLabel>{user?.displayName ?? "حسابي"}</DropdownMenuLabel>
                             <DropdownMenuSeparator />
                             <DropdownMenuItem>
                                 <User className="ml-2 h-4 w-4" />
@@ -105,11 +124,9 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                                 <span>الإعدادات</span>
                             </DropdownMenuItem>
                             <DropdownMenuSeparator />
-                            <DropdownMenuItem asChild>
-                                <Link href="/">
-                                    <LogOut className="ml-2 h-4 w-4" />
-                                    <span>تسجيل الخروج</span>
-                                </Link>
+                            <DropdownMenuItem onClick={handleLogout}>
+                                <LogOut className="ml-2 h-4 w-4" />
+                                <span>تسجيل الخروج</span>
                             </DropdownMenuItem>
                         </DropdownMenuContent>
                     </DropdownMenu>

@@ -22,6 +22,12 @@ const nextConfig: NextConfig = {
         port: '',
         pathname: '/**',
       },
+      {
+        protocol: 'https',
+        hostname: 'farsi-hub-zhzx5.firebasestorage.app',
+        port: '',
+        pathname: '/**',
+      },
     ],
   },
 };
