@@ -18,6 +18,7 @@ export default function AdminDashboardPage() {
     const [questions, setQuestions] = useState<Question[]>([
         { question: '', options: ['', '', '', ''], answer: '' }
     ]);
+    const [pdfFileName, setPdfFileName] = useState('لم يتم اختيار أي ملف');
 
     const handleAddQuestion = () => {
         setQuestions([...questions, { question: '', options: ['', '', '', ''], answer: '' }]);
@@ -44,6 +45,14 @@ export default function AdminDashboardPage() {
         setQuestions(newQuestions);
     };
     
+    const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+        const file = event.target.files?.[0];
+        if (file) {
+            setPdfFileName(file.name);
+        } else {
+            setPdfFileName('لم يتم اختيار أي ملف');
+        }
+    };
 
   return (
     <div className="container mx-auto py-10">
@@ -66,14 +75,14 @@ export default function AdminDashboardPage() {
           <div className="space-y-2">
             <Label>ملف المحاضرة (PDF)</Label>
             <div className="flex items-center gap-4">
-                <Input id="pdf-file" type="file" accept=".pdf" className="hidden" />
+                <Input id="pdf-file" type="file" accept=".pdf" className="hidden" onChange={handleFileChange} />
                 <Button asChild variant="outline">
                     <Label htmlFor="pdf-file" className="cursor-pointer">
                         <Upload className="mr-2 h-4 w-4" />
                         اختر ملف PDF
                     </Label>
                 </Button>
-                <span className="text-sm text-muted-foreground">لم يتم اختيار أي ملف</span>
+                <span className="text-sm text-muted-foreground">{pdfFileName}</span>
             </div>
           </div>
           
