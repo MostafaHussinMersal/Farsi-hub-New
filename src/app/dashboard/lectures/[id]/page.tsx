@@ -1,21 +1,73 @@
-import { lectures } from "@/lib/placeholder-data";
-import { notFound } from "next/navigation";
+'use client';
+
+import { notFound, useRouter } from "next/navigation";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
-import { NotebookPen, ArrowRight, FileText } from "lucide-react";
+import { NotebookPen, ArrowRight, Download } from "lucide-react";
+import { useEffect, useState } from "react";
+import { doc, getDoc } from "firebase/firestore";
+import { db } from "@/lib/firebase";
+import { Lecture } from "@/lib/types";
+import { Skeleton } from "@/components/ui/skeleton";
+
 
 export default function LectureDetailPage({ params }: { params: { id: string } }) {
-  const lecture = lectures.find(l => l.id === params.id);
+  const [lecture, setLecture] = useState<Lecture | null>(null);
+  const [loading, setLoading] = useState(true);
+  const router = useRouter();
+
+  useEffect(() => {
+    const fetchLecture = async () => {
+      try {
+        const docRef = doc(db, "lectures", params.id);
+        const docSnap = await getDoc(docRef);
+
+        if (docSnap.exists()) {
+          setLecture({ id: docSnap.id, ...docSnap.data() } as Lecture);
+        } else {
+          notFound();
+        }
+      } catch (error) {
+        console.error("Error fetching lecture:", error);
+        notFound();
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchLecture();
+  }, [params.id]);
+
+
+  if (loading) {
+    return (
+        <div className="space-y-6">
+            <Skeleton className="h-10 w-48" />
+            <div>
+                <Skeleton className="h-8 w-3/4 mb-2" />
+                <Skeleton className="h-5 w-1/2" />
+            </div>
+             <Card>
+                <CardContent className="p-4">
+                    <Skeleton className="aspect-[4/5] w-full" />
+                </CardContent>
+            </Card>
+             <div className="flex justify-between">
+                <Skeleton className="h-12 w-48" />
+                <Skeleton className="h-12 w-48" />
+            </div>
+        </div>
+    )
+  }
 
   if (!lecture) {
-    notFound();
+    return notFound();
   }
 
   return (
     <div className="space-y-6">
-       <Button variant="outline" asChild>
-        <Link href="/dashboard/lectures">
+       <Button variant="outline" asChild onClick={() => router.back()}>
+        <Link href="#">
           <ArrowRight className="ml-2 h-4 w-4" />
           العودة إلى المكتبة
         </Link>
@@ -37,7 +89,13 @@ export default function LectureDetailPage({ params }: { params: { id: string } }
         </CardContent>
       </Card>
 
-      <div className="flex justify-end">
+      <div className="flex justify-between items-center">
+         <Button variant="outline" asChild>
+          <a href={lecture.pdfUrl} target="_blank" rel="noopener noreferrer">
+            <Download className="ml-2 h-4 w-4" />
+            تحميل PDF
+          </a>
+        </Button>
         <Button size="lg" asChild>
           <Link href={`/dashboard/exams/${lecture.id}`}>
             ابدأ الاختبار

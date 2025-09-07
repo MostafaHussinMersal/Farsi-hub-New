@@ -1,7 +1,6 @@
 "use client";
 
-import { useState } from "react";
-import { examQuestions } from "@/lib/placeholder-data";
+import { useState, useEffect } from "react";
 import { notFound, useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -9,22 +8,61 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
 import { ArrowRight, ArrowLeft, CheckCircle, XCircle } from "lucide-react";
-
-type ExamId = keyof typeof examQuestions;
+import { doc, getDoc } from "firebase/firestore";
+import { db } from "@/lib/firebase";
+import { Lecture } from "@/lib/types";
+import { Skeleton } from "@/components/ui/skeleton";
 
 export default function ExamPage({ params }: { params: { id: string } }) {
   const router = useRouter();
-  const examId = params.id as ExamId;
-  const exam = examQuestions[examId];
+  const [lecture, setLecture] = useState<Lecture | null>(null);
+  const [loading, setLoading] = useState(true);
 
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [selectedAnswers, setSelectedAnswers] = useState<Record<number, string>>({});
   const [submitted, setSubmitted] = useState(false);
 
-  if (!exam) {
-    notFound();
-  }
+  useEffect(() => {
+    const fetchLecture = async () => {
+      setLoading(true);
+      const docRef = doc(db, "lectures", params.id);
+      const docSnap = await getDoc(docRef);
+      if (docSnap.exists()) {
+        setLecture({ id: docSnap.id, ...docSnap.data() } as Lecture);
+      } else {
+        notFound();
+      }
+      setLoading(false);
+    };
+    fetchLecture();
+  }, [params.id]);
 
+
+  if (loading || !lecture) {
+    return (
+        <Card className="max-w-2xl mx-auto">
+            <CardHeader>
+                <Skeleton className="h-8 w-3/4" />
+                <Skeleton className="h-4 w-1/4" />
+            </CardHeader>
+            <CardContent className="space-y-4">
+                <Skeleton className="h-6 w-full mb-4" />
+                <div className="space-y-2">
+                    <Skeleton className="h-8 w-full" />
+                    <Skeleton className="h-8 w-full" />
+                    <Skeleton className="h-8 w-full" />
+                    <Skeleton className="h-8 w-full" />
+                </div>
+                <div className="flex justify-between mt-6">
+                    <Skeleton className="h-10 w-24" />
+                    <Skeleton className="h-10 w-24" />
+                </div>
+            </CardContent>
+        </Card>
+    );
+  }
+  
+  const exam = lecture.exam;
   const currentQuestion = exam.questions[currentQuestionIndex];
 
   const handleSelectAnswer = (value: string) => {
@@ -80,6 +118,7 @@ export default function ExamPage({ params }: { params: { id: string } }) {
                     </div>
                   )
                 })}
+                 <p className="text-sm text-muted-foreground pt-2">الإجابة الصحيحة: <span className="font-bold">{exam.questions[index].answer}</span></p>
               </div>
             </div>
           ))}
@@ -95,7 +134,7 @@ export default function ExamPage({ params }: { params: { id: string } }) {
   return (
     <Card className="max-w-2xl mx-auto">
       <CardHeader>
-        <CardTitle className="font-headline text-2xl">{exam.title}</CardTitle>
+        <CardTitle className="font-headline text-2xl">اختبار: {lecture.title}</CardTitle>
         <CardDescription>السؤال {currentQuestionIndex + 1} من {exam.questions.length}</CardDescription>
       </CardHeader>
       <CardContent>
@@ -123,7 +162,7 @@ export default function ExamPage({ params }: { params: { id: string } }) {
             </Button>
             
             {currentQuestionIndex < exam.questions.length - 1 ? (
-              <Button onClick={() => setCurrentQuestionIndex(prev => prev + 1)}>
+              <Button onClick={() => setCurrentQuestionIndex(prev => prev + 1)} disabled={!selectedAnswers[currentQuestionIndex]}>
                 التالي <ArrowLeft className="mr-2 h-4 w-4" />
               </Button>
             ) : (
