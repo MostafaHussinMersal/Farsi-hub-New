@@ -44,7 +44,7 @@ const navItems = [
 ];
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
-    const { user } = useAuth();
+    const { user, userData, loading } = useAuth();
     const router = useRouter();
 
     const handleLogout = async () => {
@@ -52,13 +52,58 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         router.push('/login');
     };
 
-    if (!user) {
-        // Optional: you can show a loader here while redirecting
-        if (typeof window !== "undefined") {
+    React.useEffect(() => {
+        if (!loading && !user) {
             router.push('/login');
         }
-        return null;
+    }, [user, loading, router]);
+    
+    React.useEffect(() => {
+        if (!loading && user && !userData?.year) {
+            router.push('/dashboard/settings');
+        }
+    }, [user, userData, loading, router]);
+
+    if (loading || !user) {
+      return (
+          <div className="flex items-center justify-center min-h-screen">
+              {/* You can add a more sophisticated loader here */}
+          </div>
+      );
     }
+    
+    // If user data is still loading but auth is resolved, or if user is being redirected to settings
+    if (!userData || !userData.year) {
+         // Render children if on settings page, otherwise show a loader
+        if (typeof window !== 'undefined' && window.location.pathname === '/dashboard/settings') {
+             return (
+              <div className="flex flex-col min-h-screen">
+                  <header className="flex h-14 items-center justify-end gap-4 border-b bg-card px-4 lg:h-[60px] lg:px-6">
+                      {/* Simplified header for settings page */}
+                       <DropdownMenu>
+                        <DropdownMenuTrigger asChild>
+                            <Avatar className="h-9 w-9 cursor-pointer">
+                                <AvatarImage src={user?.photoURL ?? "https://picsum.photos/100/100"} alt={user?.displayName ?? "User"} />
+                                <AvatarFallback>{user?.displayName?.charAt(0) ?? 'U'}</AvatarFallback>
+                            </Avatar>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent align="end">
+                           <DropdownMenuItem onClick={handleLogout}>
+                                <LogOut className="ml-2 h-4 w-4" />
+                                <span>تسجيل الخروج</span>
+                            </DropdownMenuItem>
+                        </DropdownMenuContent>
+                    </DropdownMenu>
+                  </header>
+                  <main className="flex-1 p-4 sm:p-6 bg-background">
+                      {children}
+                  </main>
+              </div>
+            );
+        }
+         return <div className="flex items-center justify-center min-h-screen">جاري التحميل...</div>;
+    }
+
 
   return (
     <SidebarProvider>
@@ -115,16 +160,20 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                         <DropdownMenuContent align="end">
                             <DropdownMenuLabel>{user?.displayName ?? "حسابي"}</DropdownMenuLabel>
                             <DropdownMenuSeparator />
-                            <DropdownMenuItem>
+                            <DropdownMenuItem asChild>
+                               <Link href="/dashboard/settings" className="flex items-center w-full cursor-pointer">
                                 <User className="ml-2 h-4 w-4" />
                                 <span>الملف الشخصي</span>
+                               </Link>
                             </DropdownMenuItem>
-                            <DropdownMenuItem>
+                            <DropdownMenuItem asChild>
+                               <Link href="/dashboard/settings" className="flex items-center w-full cursor-pointer">
                                 <Settings className="ml-2 h-4 w-4" />
                                 <span>الإعدادات</span>
+                               </Link>
                             </DropdownMenuItem>
                             <DropdownMenuSeparator />
-                            <DropdownMenuItem onClick={handleLogout}>
+                            <DropdownMenuItem onClick={handleLogout} className="cursor-pointer">
                                 <LogOut className="ml-2 h-4 w-4" />
                                 <span>تسجيل الخروج</span>
                             </DropdownMenuItem>

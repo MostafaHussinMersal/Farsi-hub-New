@@ -2,30 +2,57 @@
 
 import { createContext, useContext, useEffect, useState, ReactNode } from 'react';
 import { onAuthStateChanged, User } from 'firebase/auth';
-import { auth } from '@/lib/firebase';
+import { auth, db } from '@/lib/firebase';
+import { doc, getDoc, onSnapshot } from 'firebase/firestore';
 import { Skeleton } from '@/components/ui/skeleton';
+
+interface UserData {
+  year?: string;
+  // Add other user profile fields here
+}
 
 interface AuthContextType {
   user: User | null;
+  userData: UserData | null;
   loading: boolean;
 }
 
-const AuthContext = createContext<AuthContextType>({ user: null, loading: true });
+const AuthContext = createContext<AuthContextType>({ user: null, userData: null, loading: true });
 
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [user, setUser] = useState<User | null>(null);
+  const [userData, setUserData] = useState<UserData | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (user) => {
+    const unsubscribeAuth = onAuthStateChanged(auth, async (user) => {
       setUser(user);
-      setLoading(false);
+      if (!user) {
+        setUserData(null);
+        setLoading(false);
+      }
     });
-
-    return () => unsubscribe();
+    
+    return () => unsubscribeAuth();
   }, []);
 
-  if (loading) {
+  useEffect(() => {
+    if (user) {
+      const userDocRef = doc(db, 'users', user.uid);
+      const unsubscribeSnapshot = onSnapshot(userDocRef, (doc) => {
+        if (doc.exists()) {
+          setUserData(doc.data() as UserData);
+        } else {
+          setUserData(null); // No user profile data yet
+        }
+        setLoading(false);
+      });
+      return () => unsubscribeSnapshot();
+    }
+  }, [user]);
+
+  // This loader is shown when the initial auth state is being determined
+  if (loading && user === undefined) {
     return (
         <div className="flex flex-col min-h-screen">
             <header className="flex h-14 items-center gap-4 border-b bg-card px-4 lg:h-[60px] lg:px-6">
@@ -46,7 +73,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     );
   }
 
-  return <AuthContext.Provider value={{ user, loading }}>{children}</AuthContext.Provider>;
+  return <AuthContext.Provider value={{ user, userData, loading }}>{children}</AuthContext.Provider>;
 };
 
 export const useAuth = () => {

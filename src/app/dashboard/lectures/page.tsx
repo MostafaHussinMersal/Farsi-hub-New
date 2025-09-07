@@ -1,7 +1,7 @@
 'use client';
 
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -9,20 +9,21 @@ import { useEffect, useState } from "react";
 import { getLectures } from "@/app/admin/dashboard/actions";
 import { Lecture } from "@/lib/types";
 import { Skeleton } from "@/components/ui/skeleton";
+import { useAuth } from "@/hooks/use-auth";
 
 export default function LecturesPage() {
+  const { userData } = useAuth();
   const [lectures, setLectures] = useState<Lecture[]>([]);
   const [loading, setLoading] = useState(true);
   
-  // For now, we'll assume the student is in "الصف الأول".
-  // Later, this will come from user settings.
-  const userYear = "الصف الأول"; 
+  const userYear = userData?.year; 
 
   useEffect(() => {
+    if (!userYear) return;
+
     const fetchLectures = async () => {
       setLoading(true);
       const allLectures = await getLectures();
-      // Filter lectures by the student's year
       const filteredLectures = allLectures.filter(l => l.year === userYear);
       setLectures(filteredLectures);
       setLoading(false);
@@ -30,12 +31,30 @@ export default function LecturesPage() {
     fetchLectures();
   }, [userYear]);
 
-  const semesters = [...new Set(lectures.map(l => l.semester))];
+  if (!userYear) {
+    return (
+       <Card className="text-center p-8">
+          <CardContent>
+            <h3 className="text-xl font-semibold">الرجاء تحديد سنتك الدراسية</h3>
+            <p className="text-muted-foreground mt-2">
+              اذهب إلى صفحة الإعدادات لتحديد سنتك الدراسية وعرض المحاضرات الخاصة بك.
+            </p>
+             <Button asChild className="mt-4">
+              <Link href="/dashboard/settings">
+                الذهاب إلى الإعدادات
+              </Link>
+            </Button>
+          </CardContent>
+        </Card>
+    )
+  }
+  
+  const semesters = [...new Set(lectures.map(l => l.semester))].sort();
 
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-3xl font-bold font-headline">المحاضرات الدراسية</h1>
+        <h1 className="text-3xl font-bold font-headline">المحاضرات الدراسية - {userYear}</h1>
         <p className="text-muted-foreground">تصفح محاضراتك حسب الفصل الدراسي.</p>
       </div>
 

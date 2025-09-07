@@ -14,7 +14,8 @@ import { Label } from "@/components/ui/label"
 import { useState } from "react"
 import { useRouter } from "next/navigation"
 import { createUserWithEmailAndPassword, updateProfile } from "firebase/auth"
-import { auth } from "@/lib/firebase"
+import { auth, db } from "@/lib/firebase"
+import { doc, setDoc } from "firebase/firestore"
 import { useToast } from "@/hooks/use-toast"
 import { Loader2 } from "lucide-react"
 
@@ -37,11 +38,22 @@ export default function SignupPage() {
         try {
             const userCredential = await createUserWithEmailAndPassword(auth, email, password);
             const user = userCredential.user;
+
+            // Update profile in Auth
             await updateProfile(user, {
                 displayName: `${firstName} ${lastName}`
             });
-            toast({ title: "نجاح", description: "تم إنشاء حسابك بنجاح!" });
-            router.push('/dashboard');
+
+            // Create user document in Firestore
+            await setDoc(doc(db, "users", user.uid), {
+                uid: user.uid,
+                displayName: `${firstName} ${lastName}`,
+                email: user.email,
+                year: null // Initially null, user will set it in settings
+            });
+
+            toast({ title: "نجاح", description: "تم إنشاء حسابك بنجاح! سيتم توجيهك لصفحة الإعدادات." });
+            router.push('/dashboard/settings'); // Redirect to settings to choose year
         } catch (error: any) {
             let message = "حدث خطأ غير متوقع. يرجى المحاولة مرة أخرى.";
             if (error.code === 'auth/email-already-in-use') {
