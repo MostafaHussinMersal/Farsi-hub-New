@@ -60,16 +60,18 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     
     React.useEffect(() => {
         if (!loading && user && !userData?.year) {
-            router.push('/dashboard/settings');
+            // Allow access to settings page to complete profile
+            if (typeof window !== 'undefined' && window.location.pathname !== '/dashboard/settings') {
+                router.push('/dashboard/settings');
+            }
         }
     }, [user, userData, loading, router]);
 
+
     if (loading || !user) {
-      return (
-          <div className="flex items-center justify-center min-h-screen">
-              {/* You can add a more sophisticated loader here */}
-          </div>
-      );
+      // The loading state is now handled by the AuthProvider's skeleton loader.
+      // This return can be a fallback or null.
+      return null;
     }
     
     // If user data is still loading but auth is resolved, or if user is being redirected to settings
@@ -77,31 +79,32 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
          // Render children if on settings page, otherwise show a loader
         if (typeof window !== 'undefined' && window.location.pathname === '/dashboard/settings') {
              return (
-              <div className="flex flex-col min-h-screen">
-                  <header className="flex h-14 items-center justify-end gap-4 border-b bg-card px-4 lg:h-[60px] lg:px-6">
+              <div className="flex flex-col h-screen">
+                  <header className="flex h-14 items-center justify-end gap-4 border-b bg-card px-4 lg:h-[60px] lg:px-6 shrink-0">
                       {/* Simplified header for settings page */}
                        <DropdownMenu>
                         <DropdownMenuTrigger asChild>
                             <Avatar className="h-9 w-9 cursor-pointer">
-                                <AvatarImage src={user?.photoURL ?? "https://picsum.photos/100/100"} alt={user?.displayName ?? "User"} />
+                                <AvatarImage src={user?.photoURL ?? undefined} alt={user?.displayName ?? "User"} />
                                 <AvatarFallback>{user?.displayName?.charAt(0) ?? 'U'}</AvatarFallback>
                             </Avatar>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="end">
-                           <DropdownMenuItem onClick={handleLogout}>
+                           <DropdownMenuItem onClick={handleLogout} className="cursor-pointer">
                                 <LogOut className="ml-2 h-4 w-4" />
                                 <span>تسجيل الخروج</span>
                             </DropdownMenuItem>
                         </DropdownMenuContent>
                     </DropdownMenu>
                   </header>
-                  <main className="flex-1 p-4 sm:p-6 bg-background">
+                  <main className="flex-1 p-4 sm:p-6 bg-background overflow-y-auto">
                       {children}
                   </main>
               </div>
             );
         }
-         return <div className="flex items-center justify-center min-h-screen">جاري التحميل...</div>;
+        // This loader will show briefly while redirecting
+        return <div className="flex items-center justify-center min-h-screen">جاري توجيهك للإعدادات...</div>;
     }
 
 
@@ -109,7 +112,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     <SidebarProvider>
         <Sidebar side="right">
             <SidebarHeader>
-                <div className="flex items-center gap-2 p-2">
+                <Link href="/dashboard" className="flex items-center gap-2 p-2">
                     <svg
                         xmlns="http://www.w3.org/2000/svg"
                         width="24"
@@ -126,7 +129,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                         <path d="M12 11a3 3 0 1 0-3-3"></path>
                     </svg>
                     <span className="text-lg font-bold font-headline text-primary">مركز الفارسية</span>
-                </div>
+                </Link>
             </SidebarHeader>
             <SidebarContent>
             <SidebarMenu>
@@ -144,8 +147,8 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
             </SidebarContent>
         </Sidebar>
         <SidebarInset>
-            <div className="flex flex-col">
-                <header className="flex h-14 items-center gap-4 border-b bg-card px-4 lg:h-[60px] lg:px-6">
+            <div className="flex flex-col h-screen">
+                <header className="flex h-14 items-center gap-4 border-b bg-card px-4 lg:h-[60px] lg:px-6 shrink-0">
                     <SidebarTrigger className="md:hidden" />
                     <div className="w-full flex-1">
                         {/* Can add search bar here if needed */}
@@ -153,19 +156,13 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                     <DropdownMenu>
                         <DropdownMenuTrigger asChild>
                             <Avatar className="h-9 w-9 cursor-pointer">
-                                <AvatarImage src={user?.photoURL ?? "https://picsum.photos/100/100"} alt={user?.displayName ?? "User"} />
+                                <AvatarImage src={user?.photoURL ?? undefined} alt={user?.displayName ?? "User"} />
                                 <AvatarFallback>{user?.displayName?.charAt(0) ?? 'U'}</AvatarFallback>
                             </Avatar>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="end">
                             <DropdownMenuLabel>{user?.displayName ?? "حسابي"}</DropdownMenuLabel>
                             <DropdownMenuSeparator />
-                            <DropdownMenuItem asChild>
-                               <Link href="/dashboard/settings" className="flex items-center w-full cursor-pointer">
-                                <User className="ml-2 h-4 w-4" />
-                                <span>الملف الشخصي</span>
-                               </Link>
-                            </DropdownMenuItem>
                             <DropdownMenuItem asChild>
                                <Link href="/dashboard/settings" className="flex items-center w-full cursor-pointer">
                                 <Settings className="ml-2 h-4 w-4" />
@@ -180,7 +177,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                         </DropdownMenuContent>
                     </DropdownMenu>
                 </header>
-                <main className="flex-1 p-4 sm:p-6 bg-background">
+                <main className="flex-1 p-4 sm:p-6 bg-background overflow-y-auto">
                     {children}
                 </main>
             </div>

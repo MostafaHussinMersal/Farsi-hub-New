@@ -5,6 +5,7 @@ import { onAuthStateChanged, User } from 'firebase/auth';
 import { auth, db } from '@/lib/firebase';
 import { doc, getDoc, onSnapshot } from 'firebase/firestore';
 import { Skeleton } from '@/components/ui/skeleton';
+import { SidebarProvider } from '@/components/ui/sidebar';
 
 interface UserData {
   year?: string;
@@ -51,25 +52,35 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     }
   }, [user]);
 
-  // This loader is shown when the initial auth state is being determined
-  if (loading && user === undefined) {
-    return (
-        <div className="flex flex-col min-h-screen">
-            <header className="flex h-14 items-center gap-4 border-b bg-card px-4 lg:h-[60px] lg:px-6">
-                <Skeleton className="h-8 w-32" />
-                <div className="w-full flex-1"></div>
-                <Skeleton className="h-9 w-9 rounded-full" />
-            </header>
-            <main className="flex-1 p-4 sm:p-6 bg-background space-y-6">
-                <Skeleton className="h-10 w-64" />
-                <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-                    <Skeleton className="h-32" />
-                    <Skeleton className="h-32" />
-                    <Skeleton className="h-32" />
-                </div>
-                 <Skeleton className="h-48 w-full" />
+  if (loading) {
+     return (
+       <SidebarProvider>
+        <div className="flex flex-col h-screen">
+          <header className="flex h-14 items-center gap-4 border-b bg-card px-4 lg:h-[60px] lg:px-6 shrink-0">
+            <Skeleton className="h-8 w-8 md:hidden" />
+            <Skeleton className="h-8 w-32 hidden md:block" />
+            <div className="flex-1" />
+            <Skeleton className="h-9 w-9 rounded-full" />
+          </header>
+          <div className="flex flex-1 overflow-hidden">
+            <aside className="hidden md:flex flex-col gap-4 p-4 border-l">
+                <Skeleton className="h-8 w-full" />
+                <Skeleton className="h-8 w-full" />
+                <Skeleton className="h-8 w-full" />
+                <Skeleton className="h-8 w-full" />
+            </aside>
+            <main className="flex-1 p-4 sm:p-6 bg-background space-y-6 overflow-y-auto">
+              <Skeleton className="h-10 w-64" />
+              <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                <Skeleton className="h-32" />
+                <Skeleton className="h-32" />
+                <Skeleton className="h-32" />
+              </div>
+              <Skeleton className="h-48 w-full" />
             </main>
+          </div>
         </div>
+      </SidebarProvider>
     );
   }
 
