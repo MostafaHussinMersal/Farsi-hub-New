@@ -6,85 +6,50 @@ export const userProgress = {
 };
 
 export const lectures = [
+  // الفصل الدراسي الأول
   {
     id: '1',
-    category: 'مبتدئ',
-    title: 'الأبجدية الفارسية',
-    description: 'تعلم أحرف الأبجدية الفارسية الـ 32 وأصواتها.',
+    semester: 'الفصل الدراسي الأول',
+    subject: 'مادة النصوص',
+    title: 'المحاضرة الأولى: نصوص من العصر الحديث',
+    description: 'تحليل ودراسة نصوص فارسية من الأدب الحديث.',
     image: 'https://picsum.photos/300/200',
     pdfUrl: 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf',
-    aiHint: 'alphabet letters'
+    aiHint: 'persian manuscript'
   },
   {
     id: '2',
-    category: 'مبتدئ',
-    title: 'التحيات والتعارف الأساسية',
-    description: 'أتقن العبارات الأساسية للقاء الناس والترحيب بهم.',
-    image: 'https://picsum.photos/300/200',
-    pdfUrl: 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf',
-    aiHint: 'people talking'
-  },
-  {
-    id: '3',
-    category: 'مبتدئ',
-    title: 'الأرقام والعد',
-    description: 'تعلم العد من 1 إلى 100 واستخدام الأرقام في المحادثة.',
-    image: 'https://picsum.photos/300/200',
-    pdfUrl: 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf',
-    aiHint: 'numbers illustration'
-  },
-  {
-    id: '4',
-    category: 'متوسط',
-    title: 'بناء الجمل',
-    description: 'فهم بنية الجملة (فاعل - مفعول به - فعل).',
+    semester: 'الفصل الدراسي الأول',
+    subject: 'مادة النحو',
+    title: 'المحاضرة الأولى: الإضافة وأنواعها',
+    description: 'شرح مفصل لقواعد الإضافة في اللغة الفارسية.',
     image: 'https://picsum.photos/300/200',
     pdfUrl: 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf',
     aiHint: 'grammar book'
   },
+  // الفصل الدراسي الثاني
   {
-    id: '5',
-    category: 'متوسط',
-    title: 'أزمنة الماضي والحاضر',
-    description: 'تعلم تصريف الأفعال في أزمنة الماضي البسيط والحاضر البسيط.',
+    id: '3',
+    semester: 'الفصل الدراسي الثاني',
+    subject: 'مادة الأدب',
+    title: 'المحاضرة الأولى: الشعر الفارسي المعاصر',
+    description: 'مقدمة عن رواد الشعر الفارسي المعاصر وأعمالهم.',
     image: 'https://picsum.photos/300/200',
     pdfUrl: 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf',
-    aiHint: 'clock timeline'
+    aiHint: 'poetry book'
   },
   {
-    id: '6',
-    category: 'متقدم',
-    title: 'قراءة الرومي',
-    description: 'مقدمة لقراءة وفهم الشعر الفارسي الكلاسيكي.',
+    id: '4',
+    semester: 'الفصل الدراسي الثاني',
+    subject: 'مادة الترجمة',
+    title: 'المحاضرة الأولى: أسس الترجمة من العربية للفارسية',
+    description: 'تعلم التقنيات الأساسية للترجمة بين اللغتين.',
     image: 'https://picsum.photos/300/200',
     pdfUrl: 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf',
-    aiHint: 'ancient scroll'
+    aiHint: 'translation dictionary'
   },
 ];
 
-export const courses = [
-  {
-    id: 'c1',
-    title: 'الفارسية للأعمال',
-    description: 'تعلم المفردات المهنية وآداب السلوك في بيئة العمل الإيرانية.',
-    image: 'https://picsum.photos/300/200',
-    aiHint: 'business meeting'
-  },
-  {
-    id: 'c2',
-    title: 'الفارسية للسياح',
-    description: 'عبارات أساسية للسفر في إيران، من طلب الطعام إلى السؤال عن الاتجاهات.',
-    image: 'https://picsum.photos/300/200',
-    aiHint: 'tourist map'
-  },
-  {
-    id: 'c3',
-    title: 'الخط الفارسي',
-    description: 'دورة عملية في فن خط النستعليق.',
-    image: 'https://picsum.photos/300/200',
-    aiHint: 'calligraphy pen'
-  },
-];
 
 export const games = [
     {
@@ -115,32 +80,32 @@ export const games = [
 
 export const examQuestions = {
     '1': {
-        title: "امتحان: الأبجدية الفارسية",
+        title: "امتحان: نصوص من العصر الحديث",
         questions: [
             {
-                question: "كم عدد حروف الأبجدية الفارسية؟",
-                options: ["28", "32", "30", "36"],
-                answer: "32"
+                question: "من هو أبرز كتاب القصة القصيرة في الأدب الفارسي الحديث؟",
+                options: ["صادق هدايت", "حافظ الشيرازي", "عمر الخيام", "جلال آل أحمد"],
+                answer: "صادق هدايت"
             },
             {
-                question: "أي حرف يميز الفارسية عن العربية؟",
-                options: ["پ (pe)", "ب (be)", "ت (te)", "ث (se)"],
-                answer: "پ (pe)"
+                question: "ما هي أشهر أعمال صادق هدايت؟",
+                options: ["البومة العمياء", "الشاهنامة", "رباعيات الخيام", "گلستان"],
+                answer: "البومة العمياء"
             }
         ]
     },
     '2': {
-        title: "امتحان: التحيات الأساسية",
+        title: "امتحان: الإضافة وأنواعها",
         questions: [
             {
-                question: "كيف تقول 'مرحباً' بالفارسية؟",
-                options: ["خداحافظ (Khodahafez)", "مرسی (Merci)", "سلام (Salam)", "بله (Baleh)"],
-                answer: "سلام (Salam)"
+                question: "ما هي علامة الإضافة في اللغة الفارسية؟",
+                options: ["الكسرة", "الفتحة", "الضمة", "لا يوجد"],
+                answer: "الكسرة"
             },
             {
-                question: "ما معنى 'كيف حالك؟'",
-                options: ["من خوبم (Man khoobam)", "اسمت چیست؟ (Esmet chist?)", "حالت چطوره؟ (Halet chetore?)", "صبح بخیر (Sobh bekheir)"],
-                answer: "حالت چطوره؟ (Halet chetore?)"
+                question: "كيف نقول 'كتاب الطالب' بالفارسية؟",
+                options: ["کتابِ دانشجو", "کتاب دانشجو", "کتاب دانشجو را", "کتابی دانشجو"],
+                answer: "کتابِ دانشجو"
             }
         ]
     }

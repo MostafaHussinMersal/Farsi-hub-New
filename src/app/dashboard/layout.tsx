@@ -1,3 +1,5 @@
+'use client';
+
 import React from 'react';
 import Link from 'next/link';
 import {
@@ -8,7 +10,6 @@ import {
   Settings,
   User,
   Gamepad2,
-  BookCopy
 } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import {
@@ -34,8 +35,7 @@ import {
 
 const navItems = [
     { href: '/dashboard', icon: LayoutDashboard, label: 'لوحة التحكم' },
-    { href: '/dashboard/lectures', icon: BookOpen, label: 'مكتبة المحاضرات' },
-    { href: '/dashboard/courses', icon: BookCopy, label: 'الدورات التدريبية' },
+    { href: '/dashboard/lectures', icon: BookOpen, label: 'المحاضرات' },
     { href: '/dashboard/games', icon: Gamepad2, label: 'ألعاب تعليمية' },
     { href: '/dashboard/image-to-text', icon: ScanText, label: 'تحويل الصور لنص' },
 ];
