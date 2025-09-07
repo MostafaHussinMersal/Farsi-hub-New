@@ -15,6 +15,8 @@ export type State = {
         description?: string[];
         pdfUrl?: string[];
         pdfFileName?: string[];
+        semester?: string[];
+        year?: string[];
         exam?: string[];
         questions?: string[];
     };
@@ -29,6 +31,8 @@ export async function createLecture(prevState: State, formData: FormData) {
         description: formData.get("description"),
         pdfUrl: formData.get("pdfUrl"),
         pdfFileName: formData.get("pdfFileName"),
+        semester: formData.get("semester"),
+        year: formData.get("year"),
         exam: {
             questions: questions
         },

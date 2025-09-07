@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { Upload, Plus, Trash2, Loader2 } from "lucide-react";
 import React, { useState, useRef, useEffect, useActionState } from "react";
@@ -31,6 +32,8 @@ function LectureForm({ formRef, onFormSubmit, initialState }: { formRef: React.R
     const [pdfFileName, setPdfFileName] = useState('لم يتم اختيار أي ملف');
     const [uploading, setUploading] = useState(false);
     const { toast } = useToast();
+    const [semester, setSemester] = useState('');
+    const [year, setYear] = useState('');
 
     const handleAddQuestion = () => {
         setQuestions([...questions, { question: '', options: ['', '', '', ''], answer: '' }]);
@@ -84,6 +87,8 @@ function LectureForm({ formRef, onFormSubmit, initialState }: { formRef: React.R
             const formData = new FormData(event.currentTarget);
             formData.set('pdfUrl', downloadURL);
             formData.set('pdfFileName', pdfFile.name);
+            formData.set('semester', semester);
+            formData.set('year', year);
             formData.set('questions_json', JSON.stringify(questions));
 
             onFormSubmit(formData);
@@ -98,16 +103,47 @@ function LectureForm({ formRef, onFormSubmit, initialState }: { formRef: React.R
 
     return (
         <form ref={formRef} onSubmit={handleFormSubmit} className="space-y-6">
-            <div className="space-y-2">
-                <Label htmlFor="title">عنوان المحاضرة</Label>
-                <Input id="title" name="title" placeholder="مثال: الأبجدية الفارسية" />
-                {initialState?.errors?.title && <p className="text-sm text-red-500">{initialState.errors.title[0]}</p>}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                 <div className="space-y-2">
+                    <Label htmlFor="title">عنوان المحاضرة</Label>
+                    <Input id="title" name="title" placeholder="مثال: الأبجدية الفارسية" />
+                    {initialState?.errors?.title && <p className="text-sm text-red-500">{initialState.errors.title[0]}</p>}
+                </div>
+                <div className="space-y-2">
+                    <Label htmlFor="description">وصف المحاضرة</Label>
+                    <Textarea id="description" name="description" placeholder="وصف قصير للمحاضرة..." />
+                    {initialState?.errors?.description && <p className="text-sm text-red-500">{initialState.errors.description[0]}</p>}
+                </div>
+                <div className="space-y-2">
+                    <Label>الفصل الدراسي</Label>
+                     <Select onValueChange={setSemester} value={semester}>
+                        <SelectTrigger>
+                            <SelectValue placeholder="اختر الفصل الدراسي" />
+                        </SelectTrigger>
+                        <SelectContent>
+                            <SelectItem value="الفصل الدراسي الأول">الفصل الدراسي الأول</SelectItem>
+                            <SelectItem value="الفصل الدراسي الثاني">الفصل الدراسي الثاني</SelectItem>
+                        </SelectContent>
+                    </Select>
+                    {initialState?.errors?.semester && <p className="text-sm text-red-500">{initialState.errors.semester[0]}</p>}
+                </div>
+                 <div className="space-y-2">
+                    <Label>السنة الدراسية</Label>
+                     <Select onValueChange={setYear} value={year}>
+                        <SelectTrigger>
+                            <SelectValue placeholder="اختر السنة الدراسية" />
+                        </SelectTrigger>
+                        <SelectContent>
+                            <SelectItem value="الصف الأول">الصف الأول</SelectItem>
+                            <SelectItem value="الصف الثاني">الصف الثاني</SelectItem>
+                            <SelectItem value="الصف الثالث">الصف الثالث</SelectItem>
+                            <SelectItem value="الصف الرابع">الصف الرابع</SelectItem>
+                        </SelectContent>
+                    </Select>
+                    {initialState?.errors?.year && <p className="text-sm text-red-500">{initialState.errors.year[0]}</p>}
+                </div>
             </div>
-            <div className="space-y-2">
-                <Label htmlFor="description">وصف المحاضرة</Label>
-                <Textarea id="description" name="description" placeholder="وصف قصير للمحاضرة..." />
-                 {initialState?.errors?.description && <p className="text-sm text-red-500">{initialState.errors.description[0]}</p>}
-            </div>
+           
             <div className="space-y-2">
                 <Label>ملف المحاضرة (PDF)</Label>
                 <div className="flex items-center gap-4">
@@ -232,6 +268,10 @@ export default function AdminDashboardPage() {
                                 <div>
                                     <h4 className="font-bold">{lecture.title}</h4>
                                     <p className="text-sm text-muted-foreground">{lecture.description}</p>
+                                    <div className="flex gap-2 mt-2">
+                                        <span className="text-xs bg-primary/10 text-primary px-2 py-1 rounded-full">{lecture.year}</span>
+                                        <span className="text-xs bg-secondary text-secondary-foreground px-2 py-1 rounded-full">{lecture.semester}</span>
+                                    </div>
                                 </div>
                                 <Button variant="destructive" size="icon" onClick={() => handleDelete(lecture.id, lecture.pdfFileName)}>
                                     <Trash2 className="h-4 w-4" />

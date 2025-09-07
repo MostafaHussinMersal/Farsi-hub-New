@@ -16,6 +16,8 @@ export const LectureSchema = z.object({
   description: z.string().min(1, 'وصف المحاضرة مطلوب.'),
   pdfUrl: z.string().url('رابط PDF غير صالح.'),
   pdfFileName: z.string().min(1, 'اسم ملف PDF مطلوب.'),
+  semester: z.string().min(1, 'الفصل الدراسي مطلوب.'),
+  year: z.string().min(1, 'السنة الدراسية مطلوبة.'),
   exam: ExamSchema,
 });
 
